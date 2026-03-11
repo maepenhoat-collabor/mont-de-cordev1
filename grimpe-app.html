@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GRIMPE">
+<meta name="theme-color" content="#0a0a0e">
+<title>GRIMPE — Championnat 4 Avril</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0e;
+    --bg2: #111118;
+    --bg3: #1a1a24;
+    --border: rgba(255,255,255,0.07);
+    --orange: #ff5f1f;
+    --orange-glow: rgba(255,95,31,0.15);
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --text: #f0f0f0;
+    --muted: #666680;
+    --card: #13131c;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overscroll-behavior: none;
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,14,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--orange);
+  }
+  .nav-tabs {
+    display: flex; gap: 4px;
+  }
+  .nav-tab {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-tab.active {
+    background: var(--orange);
+    color: #fff;
+  }
+
+  /* MAIN */
+  main {
+    padding-top: 64px;
+    padding-bottom: 32px;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO COUNTDOWN */
+  .hero {
+    padding: 28px 0 20px;
+    text-align: center;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--text);
+  }
+  .hero-title span { color: var(--orange); }
+  .countdown-row {
+    display: flex; gap: 8px; justify-content: center; margin-top: 20px;
+  }
+  .countdown-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 64px;
+    text-align: center;
+  }
+  .countdown-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+  }
+  .countdown-unit {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px; margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--orange);
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* WEEK CALENDAR */
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin: 24px 0 12px;
+    text-transform: uppercase;
+  }
+  .week-block {
+    margin-bottom: 16px;
+  }
+  .week-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .week-badge {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: var(--muted);
+  }
+  .week-badge.current { border-color: var(--orange); color: var(--orange); }
+  .week-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .day-card:active { opacity: 0.85; }
+  .day-card.done { border-color: rgba(34,197,94,0.3); }
+  .day-card.today { border-color: var(--orange); }
+  .day-card.competition { border-color: gold; background: linear-gradient(135deg, #1a1400, #13131c); }
+  .day-card.rest { opacity: 0.5; cursor: default; }
+
+  .day-header {
+    display: flex; align-items: center;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .day-dot {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .dot-corde { background: rgba(255,95,31,0.15); color: var(--orange); }
+  .dot-traction { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .dot-salle { background: rgba(168,85,247,0.15); color: #a855f7; }
+  .dot-rest { background: var(--bg3); color: var(--muted); }
+  .dot-comp { background: rgba(255,215,0,0.15); color: gold; }
+
+  .day-info { flex: 1; }
+  .day-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .day-date {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .day-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .badge-corde { background: var(--orange-glow); color: var(--orange); }
+  .badge-traction { background: rgba(59,130,246,0.1); color: var(--blue); }
+  .badge-salle { background: rgba(168,85,247,0.1); color: #a855f7; }
+  .badge-comp { background: rgba(255,215,0,0.1); color: gold; }
+  .badge-rest { background: var(--bg3); color: var(--muted); }
+
+  .day-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .day-card.done .day-check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .day-exercises {
+    padding: 0 16px 14px;
+    display: none;
+  }
+  .day-card.open .day-exercises { display: block; }
+
+  .exercise-item {
+    display: flex; align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    gap: 10px;
+  }
+  .ex-icon {
+    font-size: 18px; width: 28px; text-align: center;
+  }
+  .ex-info { flex: 1; }
+  .ex-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .ex-target {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .ex-input-group {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ex-minus, .ex-plus {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .ex-minus:active, .ex-plus:active {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .ex-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange);
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .complete-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .complete-btn:active { opacity: 0.8; }
+  .complete-btn.done-btn {
+    background: var(--bg3);
+    color: var(--green);
+    border: 1px solid rgba(34,197,94,0.3);
+  }
+
+  /* PROGRESSION PAGE */
+  .prog-chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .prog-chart-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .prog-chart-title span {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    color: var(--orange);
+    letter-spacing: 0;
+  }
+
+  canvas { width: 100% !important; border-radius: 8px; }
+
+  .record-list { margin-top: 8px; }
+  .record-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .record-label { font-size: 12px; color: var(--muted); }
+  .record-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .record-val.pr { color: var(--orange); }
+
+  /* MANUAL LOG */
+  .log-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .log-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .log-input {
+    flex: 1;
+    min-width: 120px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+  .log-input:focus { border-color: var(--orange); }
+  .log-submit {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+  }
+
+  .log-history {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .log-entry {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .log-entry-date { font-size: 11px; color: var(--muted); }
+  .log-entry-desc { font-size: 13px; color: var(--text); margin-top: 2px; }
+  .log-entry-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* TIPS */
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex; gap: 12px;
+  }
+  .tip-icon { font-size: 24px; flex-shrink: 0; }
+  .tip-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .tip-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* SCROLL BAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(16px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .page.active > * { animation: fadeUp 0.35s ease both; }
+  .page.active > *:nth-child(2) { animation-delay: 0.05s; }
+  .page.active > *:nth-child(3) { animation-delay: 0.1s; }
+  .page.active > *:nth-child(4) { animation-delay: 0.15s; }
+
+  .today-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,95,31,0.12);
+    border: 1px solid rgba(255,95,31,0.3);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .pulse { width:6px; height:6px; border-radius:50%; background:var(--orange); animation: pulse 1.5s infinite; }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.4; transform:scale(0.7); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">GRIMPE</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('programme')">Programme</button>
+    <button class="nav-tab" onclick="showPage('progression')">Progression</button>
+    <button class="nav-tab" onclick="showPage('conseils')">Conseils</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- PAGE: PROGRAMME -->
+<div class="page active" id="page-programme">
+
+  <div class="hero">
+    <div class="hero-label">Objectif</div>
+    <div class="hero-title">1<span>er</span><br>DÉPARTEMENTAL</div>
+    <div class="countdown-row" id="countdown"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val" id="stat-done">0</div>
+      <div class="stat-label">Séances faites</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-total">24</div>
+      <div class="stat-label">Séances totales</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-pct">0%</div>
+      <div class="stat-label">Complété</div>
+    </div>
+  </div>
+
+  <div id="programme-list"></div>
+</div>
+
+<!-- PAGE: PROGRESSION -->
+<div class="page" id="page-progression">
+
+  <div class="hero" style="padding-bottom:8px">
+    <div class="hero-label">Suivi</div>
+    <div class="hero-title" style="font-size:36px">PROGRESSION</div>
+  </div>
+
+  <div class="prog-chart-wrap">
+    <div class="prog-chart-title">
+      🪢 Montées de corde — <span id="pr-corde">0</span> max
+    </div>
+    <canvas id="chart-corde" height="120"></canvas>
+    <div class="record-list" id="records-corde"></div>
+  </div>
+
+  <div class="prog-chart-wrap">
+    <div class="prog-chart-title">
+      💪 Tractions — <span id="pr-traction">0</span> max
+    </div>
+    <canvas id="chart-traction" height="120"></canvas>
+    <div class="record-list" id="records-traction"></div>
+  </div>
+
+  <div class="section-title">Ajouter une mesure</div>
+  <div class="log-form">
+    <div class="log-row">
+      <select class="log-input" id="log-type" style="flex:1.2">
+        <option value="corde">🪢 Corde — montées</option>
+        <option value="traction">💪 Tractions — répétitions</option>
+        <option value="vitesse">⚡ Vitesse corde (sec)</option>
+      </select>
+    </div>
+    <div class="log-row">
+      <input class="log-input" id="log-val" type="number" placeholder="Valeur" min="0" step="1">
+      <input class="log-input" id="log-date" type="date">
+    </div>
+    <input class="log-input" id="log-note" type="text" placeholder="Note (optionnel)" style="width:100%;margin-bottom:12px">
+    <button class="log-submit" onclick="saveLog()">ENREGISTRER</button>
+  </div>
+
+  <div class="log-history">
+    <div class="prog-chart-title" style="margin-bottom:0">Historique</div>
+    <div id="log-history-list"></div>
+  </div>
+
+</div>
+
+<!-- PAGE: CONSEILS -->
+<div class="page" id="page-conseils">
+
+  <div class="hero" style="padding-bottom:8px">
+    <div class="hero-label">Stratégie</div>
+    <div class="hero-title" style="font-size:36px">CONSEILS<br><span>COMPÉT</span></div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🪢</div>
+    <div>
+      <div class="tip-title">Technique de grimpe (bras seuls)</div>
+      <div class="tip-body">Tire fort de la dernière prise le plus haut possible. Verrouille le bras haut en position isométrique pendant 0,5s, puis repositionne le bras bas. Rythme constant > sprint.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">💪</div>
+    <div>
+      <div class="tip-title">Grip & préhension</div>
+      <div class="tip-body">Enroule la corde autour du poignet entre chaque prise. Entraîne les dead hangs 60s pour améliorer l'endurance de grip. Utilise de la magnésie le jour J.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">⚡</div>
+    <div>
+      <div class="tip-title">Explosivité</div>
+      <div class="tip-body">Les 2 premières prises sont décisives. Entraîne le départ explosif depuis le sol : saut en saisie corde + traction maximale immédiate. Vise un rythme &lt;3s/mètre.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🧠</div>
+    <div>
+      <div class="tip-title">Stratégie le jour J</div>
+      <div class="tip-body">Échauffe toi 45 min avant. 5 min avant : 3 tractions explosives pour activer le système nerveux. Respire profond juste avant le signal. Ne regarde pas les adversaires.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🍽️</div>
+    <div>
+      <div class="tip-title">Nutrition J-1 & Jour J</div>
+      <div class="tip-body">J-1 : charge glucidique légère (pâtes, riz). Matin compétition : petit-déj 3h avant (flocons d'avoine + banane). Évite les graisses lourdes. 1 banane 1h avant.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">😴</div>
+    <div>
+      <div class="tip-title">Récupération</div>
+      <div class="tip-body">Dors 8h minimum. Les 3 derniers jours : réduis le volume à 40%. Le vendredi 3 avril : REPOS COMPLET. Aucune séance, aucun test.</div>
+    </div>
+  </div>
+
+  <div class="tip-card">
+    <div class="tip-icon">🏆</div>
+    <div>
+      <div class="tip-title">Avantage compétitif</div>
+      <div class="tip-body">Avec 20 tractions strictes tu es au-dessus du niveau départemental moyen. Travaille l'explosivité du départ et la régularité de grip. C'est là que les compétitions se gagnent.</div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script>
+// =================== DATA ===================
+
+const COMP_DATE = new Date('2026-04-04T00:00:00');
+
+const PROGRAMME = [
+  // SEMAINE 1
+  { week: 1, date: '2026-03-11', jour: 'Mercredi', type: 'corde', nom: 'Lancement — Corde',
+    exercises: [
+      { icon:'🔥', name:'Échauffement bras', target:'5 min mobilité épaules', key:'echauff', unit:'min', default:5 },
+      { icon:'🪢', name:'Montées de corde', target:'3 séries max, 3 min récup', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'🤸', name:'L-hang barre', target:'3 × 20 sec', key:'lhang', unit:'séries', default:0 },
+      { icon:'🧱', name:'Gainage planche', target:'3 × 45 sec', key:'gainage', unit:'sec', default:45 },
+    ]
+  },
+  { week: 1, date: '2026-03-12', jour: 'Jeudi', type: 'salle', nom: 'Salle — Dos & Bras',
+    exercises: [
+      { icon:'🔽', name:'Tirage vertical prise large', target:'4 × 10 reps', key:'tirage', unit:'reps', default:10 },
+      { icon:'🚣', name:'Rowing buste penché', target:'4 × 10 reps', key:'rowing', unit:'reps', default:10 },
+      { icon:'💪', name:'Curl biceps haltères', target:'3 × 12 reps', key:'curl', unit:'reps', default:12 },
+      { icon:'🏗️', name:'Face pull câble', target:'3 × 15 reps', key:'facepull', unit:'reps', default:15 },
+      { icon:'🧱', name:'Gainage + rotation', target:'3 × 30 sec', key:'gainage2', unit:'sec', default:30 },
+    ]
+  },
+  { week: 1, date: '2026-03-13', jour: 'Vendredi', type: 'traction', nom: 'Tractions — Volume',
+    exercises: [
+      { icon:'🔼', name:'Tractions lestées', target:'5 × 5 reps (+5–10 kg)', key:'tract_lest', unit:'reps', default:5 },
+      { icon:'⬆️', name:'Tractions strict prise serrée', target:'3 × 8 reps', key:'tract_serre', unit:'reps', default:8 },
+      { icon:'🏋️', name:'Scapulaires', target:'3 × 12 reps', key:'scap', unit:'reps', default:12 },
+      { icon:'⏱️', name:'Dead hang', target:'3 × 45 sec', key:'deadhang', unit:'sec', default:45 },
+    ]
+  },
+  { week: 1, date: '2026-03-14', jour: 'Samedi', type: 'corde', nom: 'Corde — Endurance',
+    exercises: [
+      { icon:'🪢', name:'Montées consécutives', target:'5 montées avec 90s récup', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'⬇️', name:'Descente lente contrôlée', target:'5 × descente 6 sec', key:'descente', unit:'séries', default:0 },
+      { icon:'🦵', name:'Dips triceps', target:'3 × 15 reps', key:'dips', unit:'reps', default:15 },
+    ]
+  },
+  { week: 1, date: '2026-03-15', jour: 'Dimanche', type: 'rest', nom: 'Repos actif', exercises: [] },
+
+  // SEMAINE 2
+  { week: 2, date: '2026-03-16', jour: 'Lundi', type: 'corde', nom: 'Corde — Explosivité',
+    exercises: [
+      { icon:'🪢', name:'Départ explosif corde', target:'6 × 1 montée MAX vitesse, 2 min récup', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'💥', name:'Tractions explosives', target:'NON — corde = pas tractions', key:'info', unit:'', default:0, notrack:true },
+      { icon:'🧱', name:'Gainage dragon flag', target:'3 × 5 reps lent', key:'dragon', unit:'reps', default:5 },
+    ]
+  },
+  { week: 2, date: '2026-03-17', jour: 'Mardi', type: 'traction', nom: 'Tractions — Force',
+    exercises: [
+      { icon:'⬆️', name:'Tractions lestées heavy', target:'5 × 4 reps (+10–15 kg)', key:'tract_lest', unit:'reps', default:4 },
+      { icon:'🔼', name:'Tractions prise neutre', target:'3 × 8 reps', key:'tract_neutre', unit:'reps', default:8 },
+      { icon:'💪', name:'Curl marteau haltères', target:'4 × 10 reps', key:'curl', unit:'reps', default:10 },
+      { icon:'⏱️', name:'Dead hang bilatéral', target:'4 × 1 min', key:'deadhang', unit:'sec', default:60 },
+    ]
+  },
+  { week: 2, date: '2026-03-18', jour: 'Mercredi', type: 'rest', nom: 'Récupération', exercises: [] },
+  { week: 2, date: '2026-03-19', jour: 'Jeudi', type: 'salle', nom: 'Salle — Dos lourd',
+    exercises: [
+      { icon:'🔽', name:'Tirage vertical prise serrée', target:'4 × 8 reps lourd', key:'tirage', unit:'reps', default:8 },
+      { icon:'🚣', name:'Rowing unilatéral haltères', target:'4 × 8/côté', key:'rowing_uni', unit:'reps', default:8 },
+      { icon:'💪', name:'Curl barre', target:'3 × 10 reps', key:'curl_barre', unit:'reps', default:10 },
+      { icon:'🏗️', name:'Face pull + Y-T-W', target:'3 × 12 reps', key:'ytw', unit:'reps', default:12 },
+    ]
+  },
+  { week: 2, date: '2026-03-20', jour: 'Vendredi', type: 'corde', nom: 'Corde — Volume max',
+    exercises: [
+      { icon:'🪢', name:'Montées totales session', target:'Objectif : 8–10 montées totales', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'🔁', name:'2 montées + 90s récup', target:'Répéter jusqu\'à impossibilité', key:'series_corde', unit:'séries', default:0 },
+      { icon:'🧱', name:'L-sit au sol', target:'3 × 20 sec', key:'lsit', unit:'sec', default:20 },
+    ]
+  },
+  { week: 2, date: '2026-03-21', jour: 'Samedi', type: 'traction', nom: 'Tractions — Volume',
+    exercises: [
+      { icon:'⬆️', name:'Tractions strict', target:'5 × 10 reps', key:'tract_strict', unit:'reps', default:10 },
+      { icon:'⬇️', name:'Negatives lentes (5 sec)', target:'3 × 5 reps', key:'negatives', unit:'reps', default:5 },
+      { icon:'💪', name:'Curl marteau prise fat', target:'3 × 12 reps', key:'curl_fat', unit:'reps', default:12 },
+    ]
+  },
+  { week: 2, date: '2026-03-22', jour: 'Dimanche', type: 'rest', nom: 'Repos', exercises: [] },
+
+  // SEMAINE 3
+  { week: 3, date: '2026-03-23', jour: 'Lundi', type: 'corde', nom: 'Corde — Simulation',
+    exercises: [
+      { icon:'🪢', name:'Montées chrono', target:'5 montées, noter le temps de chaque', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'⚡', name:'Départs explosifs', target:'3 × 1er tiers de corde FULL SPEED', key:'depart_exp', unit:'séries', default:0 },
+      { icon:'🧱', name:'Gainage dynamique', target:'3 × 30 mountain climbers', key:'mc', unit:'reps', default:30 },
+    ]
+  },
+  { week: 3, date: '2026-03-24', jour: 'Mardi', type: 'traction', nom: 'Tractions — Intensité',
+    exercises: [
+      { icon:'⬆️', name:'Tractions lestées max', target:'3 × 3 reps (+15–20 kg)', key:'tract_lest_max', unit:'reps', default:3 },
+      { icon:'🔼', name:'Tractions explosives', target:'4 × 5 reps (menton le plus haut)', key:'tract_explo', unit:'reps', default:5 },
+      { icon:'💪', name:'Isométrique prise corde (barre)', target:'3 × 30 sec hold à 90°', key:'iso', unit:'sec', default:30 },
+    ]
+  },
+  { week: 3, date: '2026-03-25', jour: 'Mercredi', type: 'corde', nom: 'Corde — Séries courtes',
+    exercises: [
+      { icon:'🪢', name:'2 montées enchaînées', target:'4 séries avec 3 min récup', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'🎯', name:'1 montée sans pause bras', target:'Simulation compét : 1 essai max', key:'corde_comp', unit:'montées', default:0 },
+    ]
+  },
+  { week: 3, date: '2026-03-26', jour: 'Jeudi', type: 'salle', nom: 'Salle — Spécifique',
+    exercises: [
+      { icon:'🔽', name:'Tirage corde machine', target:'4 × 8 reps', key:'tirage_corde', unit:'reps', default:8 },
+      { icon:'🚣', name:'Rowing barre', target:'4 × 8 reps', key:'rowing_barre', unit:'reps', default:8 },
+      { icon:'💪', name:'Curl concentré', target:'3 × 10/bras', key:'curl_conc', unit:'reps', default:10 },
+      { icon:'🧱', name:'Gainage + anti-rotation', target:'3 × 20 sec chaque', key:'anti_rot', unit:'sec', default:20 },
+    ]
+  },
+  { week: 3, date: '2026-03-27', jour: 'Vendredi', type: 'traction', nom: 'Tractions — Volume final',
+    exercises: [
+      { icon:'⬆️', name:'Max tractions strict', target:'1 série max absolu (PR ?)', key:'tract_max', unit:'reps', default:0 },
+      { icon:'🔼', name:'Tractions lestées', target:'4 × 6 reps (+10 kg)', key:'tract_lest', unit:'reps', default:6 },
+      { icon:'⏱️', name:'Dead hang max', target:'1 × max sec', key:'deadhang_max', unit:'sec', default:0 },
+    ]
+  },
+  { week: 3, date: '2026-03-28', jour: 'Samedi', type: 'corde', nom: '🎯 Simulation Compét',
+    exercises: [
+      { icon:'🏆', name:'SIMULATION OFFICIELLE', target:'1 montée full speed depuis le sol', key:'corde_comp', unit:'montées', default:0 },
+      { icon:'🪢', name:'Montées récupération', target:'3 montées à 70% intensité', key:'corde_recup', unit:'montées', default:0 },
+    ]
+  },
+  { week: 3, date: '2026-03-29', jour: 'Dimanche', type: 'rest', nom: 'Repos', exercises: [] },
+
+  // SEMAINE 4 — AFFÛTAGE
+  { week: 4, date: '2026-03-30', jour: 'Lundi', type: 'corde', nom: 'Affûtage — Corde légère',
+    exercises: [
+      { icon:'🪢', name:'Montées feeling', target:'3 montées à 60%, check technique', key:'corde_montees', unit:'montées', default:0 },
+      { icon:'🧘', name:'Mobilité épaules', target:'10 min', key:'mobil', unit:'min', default:10 },
+    ]
+  },
+  { week: 4, date: '2026-03-31', jour: 'Mardi', type: 'traction', nom: 'Affûtage — Tractions légères',
+    exercises: [
+      { icon:'⬆️', name:'Tractions strict légères', target:'3 × 5 reps, SANS effort', key:'tract_light', unit:'reps', default:5 },
+      { icon:'⏱️', name:'Dead hang confort', target:'2 × 30 sec', key:'deadhang_light', unit:'sec', default:30 },
+    ]
+  },
+  { week: 4, date: '2026-04-01', jour: 'Mercredi', type: 'rest', nom: 'Repos', exercises: [] },
+  { week: 4, date: '2026-04-02', jour: 'Jeudi', type: 'salle', nom: 'Salle — Mobilité légère',
+    exercises: [
+      { icon:'🔽', name:'Tirage léger', target:'2 × 12 reps léger', key:'tirage_light', unit:'reps', default:12 },
+      { icon:'🧘', name:'Étirements dos/biceps', target:'15 min', key:'stretch', unit:'min', default:15 },
+    ]
+  },
+  { week: 4, date: '2026-04-03', jour: 'Vendredi', type: 'rest', nom: '⛔ REPOS COMPLET', exercises: [] },
+  { week: 4, date: '2026-04-04', jour: 'Samedi', type: 'competition', nom: '🏆 CHAMPIONNAT DÉPARTEMENTAL', exercises: [] },
+];
+
+// =================== STATE ===================
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('grimpe_state') || '{}'); }
+  catch(e) { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem('grimpe_state', JSON.stringify(state));
+}
+function loadLogs() {
+  try { return JSON.parse(localStorage.getItem('grimpe_logs') || '[]'); }
+  catch(e) { return []; }
+}
+function saveLogs(logs) {
+  localStorage.setItem('grimpe_logs', JSON.stringify(logs));
+}
+
+let state = loadState();
+let logs = loadLogs();
+
+// =================== COUNTDOWN ===================
+function renderCountdown() {
+  const now = new Date();
+  const diff = COMP_DATE - now;
+  if (diff <= 0) {
+    document.getElementById('countdown').innerHTML = '<div class="today-pill"><div class="pulse"></div>JOUR J !</div>';
+    return;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hrs = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('countdown').innerHTML = `
+    <div class="countdown-box"><div class="countdown-num">${days}</div><div class="countdown-unit">Jours</div></div>
+    <div class="countdown-box"><div class="countdown-num">${String(hrs).padStart(2,'0')}</div><div class="countdown-unit">Heures</div></div>
+    <div class="countdown-box"><div class="countdown-num">${String(mins).padStart(2,'0')}</div><div class="countdown-unit">Min</div></div>
+  `;
+}
+
+// =================== STATS ===================
+function renderStats() {
+  const done = PROGRAMME.filter(s => state[s.date]?.done).length;
+  const total = PROGRAMME.filter(s => s.type !== 'rest').length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-pct').textContent = pct + '%';
+}
+
+// =================== PROGRAMME ===================
+function renderProgramme() {
+  const today = new Date().toISOString().split('T')[0];
+  const weeks = [...new Set(PROGRAMME.map(s => s.week))];
+  let html = '';
+
+  const weekNames = {
+    1: 'SEMAINE 1 — Construction',
+    2: 'SEMAINE 2 — Volume',
+    3: 'SEMAINE 3 — Intensité',
+    4: 'SEMAINE 4 — Affûtage',
+  };
+
+  for (const w of weeks) {
+    const isCurrent = PROGRAMME.filter(s => s.week === w).some(s => s.date === today);
+    html += `<div class="week-block">
+      <div class="week-header">
+        <div class="week-badge ${isCurrent ? 'current' : ''}">${weekNames[w]}</div>
+        <div class="week-line"></div>
+      </div>`;
+
+    const sessions = PROGRAMME.filter(s => s.week === w);
+    for (const s of sessions) {
+      const isDone = state[s.date]?.done;
+      const isToday = s.date === today;
+      const isRest = s.type === 'rest';
+      const isComp = s.type === 'competition';
+      const isOpen = state[s.date]?.open;
+
+      const dotClass = {
+        corde: 'dot-corde', traction: 'dot-traction', salle: 'dot-salle',
+        rest: 'dot-rest', competition: 'dot-comp'
+      }[s.type];
+
+      const dotLabel = {
+        corde: 'CRD', traction: 'TRC', salle: 'SAL', rest: 'RST', competition: '🏆'
+      }[s.type];
+
+      const badgeClass = {
+        corde: 'badge-corde', traction: 'badge-traction', salle: 'badge-salle',
+        rest: 'badge-rest', competition: 'badge-comp'
+      }[s.type];
+      const badgeLabel = {
+        corde: 'Corde', traction: 'Tractions', salle: 'Salle', rest: 'Repos', competition: 'COMPÉT'
+      }[s.type];
+
+      const dateObj = new Date(s.date);
+      const dateStr = dateObj.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+      let exHtml = '';
+      if (s.exercises.length > 0) {
+        for (const ex of s.exercises) {
+          if (ex.notrack) {
+            exHtml += `<div class="exercise-item">
+              <div class="ex-icon">${ex.icon}</div>
+              <div class="ex-info">
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-target" style="color:var(--orange)">${ex.target}</div>
+              </div>
+            </div>`;
+            continue;
+          }
+          const val = state[s.date]?.exercises?.[ex.key] ?? ex.default;
+          exHtml += `<div class="exercise-item">
+            <div class="ex-icon">${ex.icon}</div>
+            <div class="ex-info">
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-target">${ex.target}</div>
+            </div>
+            ${ex.unit ? `<div class="ex-input-group">
+              <button class="ex-minus" onclick="adjustEx('${s.date}','${ex.key}',-1,event)">−</button>
+              <div class="ex-val" id="exval-${s.date}-${ex.key}">${val}</div>
+              <button class="ex-plus" onclick="adjustEx('${s.date}','${ex.key}',1,event)">+</button>
+            </div>` : ''}
+          </div>`;
+        }
+        const btnLabel = isDone ? '✓ SÉANCE VALIDÉE' : 'VALIDER LA SÉANCE';
+        exHtml += `<button class="complete-btn ${isDone ? 'done-btn' : ''}" onclick="toggleDone('${s.date}',event)">${btnLabel}</button>`;
+      }
+
+      html += `<div class="day-card ${isRest?'rest':''} ${isDone?'done':''} ${isToday?'today':''} ${isComp?'competition':''} ${isOpen?'open':''}" id="card-${s.date}" onclick="toggleCard('${s.date}')">
+        <div class="day-header">
+          <div class="day-dot ${dotClass}">${dotLabel}</div>
+          <div class="day-info">
+            <div class="day-name">${isToday ? '<span class="today-pill" style="display:inline-flex;font-size:9px;padding:2px 8px;margin-bottom:2px;margin-right:4px"><div class="pulse"></div>AUJOURD\'HUI</span><br>' : ''}${s.nom}</div>
+            <div class="day-date">${s.jour} ${dateStr}</div>
+          </div>
+          <div class="day-type-badge ${badgeClass}">${badgeLabel}</div>
+          ${!isRest && !isComp ? `<div class="day-check">${isDone ? '✓' : ''}</div>` : ''}
+        </div>
+        ${s.exercises.length > 0 ? `<div class="day-exercises">${exHtml}</div>` : ''}
+      </div>`;
+    }
+
+    html += '</div>';
+  }
+
+  document.getElementById('programme-list').innerHTML = html;
+}
+
+function toggleCard(date) {
+  const s = PROGRAMME.find(s => s.date === date);
+  if (!s || s.type === 'rest' || s.exercises.length === 0) return;
+  if (!state[date]) state[date] = {};
+  state[date].open = !state[date].open;
+  saveState(state);
+  renderProgramme();
+}
+
+function adjustEx(date, key, delta, e) {
+  e.stopPropagation();
+  if (!state[date]) state[date] = {};
+  if (!state[date].exercises) state[date].exercises = {};
+  const s = PROGRAMME.find(s => s.date === date);
+  const ex = s.exercises.find(ex => ex.key === key);
+  const current = state[date].exercises[key] ?? ex.default;
+  state[date].exercises[key] = Math.max(0, current + delta);
+  saveState(state);
+  const el = document.getElementById(`exval-${date}-${key}`);
+  if (el) el.textContent = state[date].exercises[key];
+}
+
+function toggleDone(date, e) {
+  e.stopPropagation();
+  if (!state[date]) state[date] = {};
+  state[date].done = !state[date].done;
+  saveState(state);
+  renderStats();
+  renderProgramme();
+}
+
+// =================== PROGRESSION ===================
+function renderCharts() {
+  // CORDE
+  const cordeLogs = logs.filter(l => l.type === 'corde').sort((a,b) => a.date > b.date ? 1 : -1);
+  const prCorde = cordeLogs.length > 0 ? Math.max(...cordeLogs.map(l => l.val)) : 0;
+  document.getElementById('pr-corde').textContent = prCorde;
+
+  drawLineChart('chart-corde', cordeLogs, '#ff5f1f');
+
+  const cordeRecords = document.getElementById('records-corde');
+  cordeRecords.innerHTML = cordeLogs.slice(-5).reverse().map(l =>
+    `<div class="record-item">
+      <div><div class="record-label">${new Date(l.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</div>
+      ${l.note ? `<div class="record-label" style="font-size:10px">${l.note}</div>` : ''}</div>
+      <div class="record-val ${l.val === prCorde ? 'pr' : ''}">${l.val} ${l.val === prCorde ? '🏅' : ''}</div>
+    </div>`
+  ).join('');
+
+  // TRACTIONS
+  const tractLogs = logs.filter(l => l.type === 'traction').sort((a,b) => a.date > b.date ? 1 : -1);
+  const prTract = tractLogs.length > 0 ? Math.max(...tractLogs.map(l => l.val)) : 0;
+  document.getElementById('pr-traction').textContent = prTract;
+
+  drawLineChart('chart-traction', tractLogs, '#3b82f6');
+
+  const tractRecords = document.getElementById('records-traction');
+  tractRecords.innerHTML = tractLogs.slice(-5).reverse().map(l =>
+    `<div class="record-item">
+      <div><div class="record-label">${new Date(l.date).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</div>
+      ${l.note ? `<div class="record-label" style="font-size:10px">${l.note}</div>` : ''}</div>
+      <div class="record-val ${l.val === prTract ? 'pr' : ''}">${l.val} ${l.val === prTract ? '🏅' : ''}</div>
+    </div>`
+  ).join('');
+
+  renderLogHistory();
+}
+
+function drawLineChart(canvasId, data, color) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 340;
+  const H = 100;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
+  ctx.clearRect(0, 0, W, H);
+
+  if (data.length < 2) {
+    ctx.font = '12px DM Sans';
+    ctx.fillStyle = '#666680';
+    ctx.textAlign = 'center';
+    ctx.fillText('Pas encore assez de données', W/2, H/2);
+    return;
+  }
+
+  const vals = data.map(d => d.val);
+  const minV = Math.min(...vals) * 0.8;
+  const maxV = Math.max(...vals) * 1.1;
+  const pad = { t: 10, b: 20, l: 30, r: 10 };
+  const cW = W - pad.l - pad.r;
+  const cH = H - pad.t - pad.b;
+
+  const px = (i) => pad.l + (i / (data.length - 1)) * cW;
+  const py = (v) => pad.t + cH - ((v - minV) / (maxV - minV)) * cH;
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 0.5;
+  for (let g = 0; g <= 3; g++) {
+    const y = pad.t + (g / 3) * cH;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+  }
+
+  // Gradient fill
+  const grad = ctx.createLinearGradient(0, pad.t, 0, H - pad.b);
+  grad.addColorStop(0, color + '33');
+  grad.addColorStop(1, color + '00');
+  ctx.beginPath();
+  ctx.moveTo(px(0), py(data[0].val));
+  for (let i = 1; i < data.length; i++) {
+    const cx1 = px(i-1) + cW/(data.length-1)*0.4;
+    const cx2 = px(i) - cW/(data.length-1)*0.4;
+    ctx.bezierCurveTo(cx1, py(data[i-1].val), cx2, py(data[i].val), px(i), py(data[i].val));
+  }
+  ctx.lineTo(px(data.length-1), H - pad.b);
+  ctx.lineTo(px(0), H - pad.b);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Line
+  ctx.beginPath();
+  ctx.moveTo(px(0), py(data[0].val));
+  for (let i = 1; i < data.length; i++) {
+    const cx1 = px(i-1) + cW/(data.length-1)*0.4;
+    const cx2 = px(i) - cW/(data.length-1)*0.4;
+    ctx.bezierCurveTo(cx1, py(data[i-1].val), cx2, py(data[i].val), px(i), py(data[i].val));
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Dots
+  for (let i = 0; i < data.length; i++) {
+    ctx.beginPath();
+    ctx.arc(px(i), py(data[i].val), 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.fillStyle = '#0a0a0e';
+    ctx.beginPath();
+    ctx.arc(px(i), py(data[i].val), 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Labels
+  ctx.font = '9px Space Mono';
+  ctx.fillStyle = '#666680';
+  ctx.textAlign = 'right';
+  ctx.fillText(Math.round(maxV), pad.l - 4, pad.t + 8);
+  ctx.fillText(Math.round(minV), pad.l - 4, H - pad.b);
+}
+
+function renderLogHistory() {
+  const all = [...logs].sort((a,b) => b.date > a.date ? 1 : -1);
+  const labels = { corde: '🪢 Corde', traction: '💪 Tractions', vitesse: '⚡ Vitesse' };
+  const units = { corde: 'montées', traction: 'reps', vitesse: 'sec' };
+  document.getElementById('log-history-list').innerHTML = all.slice(0, 20).map(l =>
+    `<div class="log-entry">
+      <div>
+        <div class="log-entry-date">${new Date(l.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</div>
+        <div class="log-entry-desc">${labels[l.type] || l.type}${l.note ? ` — ${l.note}` : ''}</div>
+      </div>
+      <div class="log-entry-val">${l.val} ${units[l.type] || ''}</div>
+    </div>`
+  ).join('') || '<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px 0">Aucune donnée encore</div>';
+}
+
+function saveLog() {
+  const type = document.getElementById('log-type').value;
+  const val = parseFloat(document.getElementById('log-val').value);
+  const date = document.getElementById('log-date').value || new Date().toISOString().split('T')[0];
+  const note = document.getElementById('log-note').value.trim();
+
+  if (isNaN(val) || val < 0) {
+    document.getElementById('log-val').style.borderColor = 'var(--orange)';
+    setTimeout(() => document.getElementById('log-val').style.borderColor = '', 1500);
+    return;
+  }
+
+  logs.push({ type, val, date, note, id: Date.now() });
+  saveLogs(logs);
+  document.getElementById('log-val').value = '';
+  document.getElementById('log-note').value = '';
+  renderCharts();
+}
+
+// =================== NAVIGATION ===================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'progression') renderCharts();
+}
+
+// =================== INIT ===================
+function init() {
+  const today = new Date().toISOString().split('T')[0];
+  // Auto-open today's card
+  const todaySession = PROGRAMME.find(s => s.date === today);
+  if (todaySession && todaySession.type !== 'rest' && todaySession.exercises.length > 0) {
+    if (!state[today]) state[today] = {};
+    state[today].open = true;
+    saveState(state);
+  }
+
+  // Set default date for log
+  document.getElementById('log-date').value = today;
+
+  renderCountdown();
+  renderStats();
+  renderProgramme();
+
+  // Scroll to today
+  setTimeout(() => {
+    const todayCard = document.getElementById('card-' + today);
+    if (todayCard) todayCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 400);
+
+  setInterval(renderCountdown, 60000);
+}
+
+init();
+</script>
+</body>
+</html>
